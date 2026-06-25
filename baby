@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        /* --- Base & Reset Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f7e6eb;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* --- Hide the checkboxes used for logic --- */
+        .state-trigger {
+            display: none;
+        }
+
+        /* --- Elements Base Styling --- */
+        .gif {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: none; /* Controlled by CSS states below */
+        }
+
+        .heading, .subtext {
+            display: none; /* Controlled by CSS states below */
+        }
+
+        .heading {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .subtext {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* --- Button Layout & Design --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+            user-select: none;
+        }
+
+        .yes-label {
+            background-color: #4cd137;
+            color: white;
+        }
+
+        /* The fake No buttons */
+        .no-label {
+            background-color: #e84118;
+            color: white;
+            display: none;
+        }
+
+        /* --- THE LOGIC: Default / Stage 0 --- */
+        #stage0-gif, #stage0-head, #stage0-sub, #no1 {
+            display: inline-block;
+        }
+        #stage0-head { display: block; }
+        #stage0-sub { display: block; }
+
+        /* --- STAGE 1: After clicking first 'No' --- */
+        #click-no1:checked ~ .card #stage0-gif { display: none; }
+        #click-no1:checked ~ .card #stage0-head { display: none; }
+        #click-no1:checked ~ .card #stage0-sub { display: none; }
+        #click-no1:checked ~ .card #no1 { display: none; }
+
+        #click-no1:checked ~ .card #stage1-gif { display: inline-block; }
+        #click-no1:checked ~ .card #stage1-head { display: block; }
+        #click-no1:checked ~ .card #stage1-sub { display: block; }
+        #click-no1:checked ~ .card #no2 { display: inline-block; }
+
+        /* --- STAGE 2: After clicking second 'No' --- */
+        #click-no2:checked ~ .card #stage1-gif { display: none; }
+        #click-no2:checked ~ .card #stage1-head { display: none; }
+        #click-no2:checked ~ .card #stage1-sub { display: none; }
+        #click-no2:checked ~ .card #no2 { display: none; }
+
+        #click-no2:checked ~ .card #stage2-gif { display: inline-block; }
+        #click-no2:checked ~ .card #stage2-head { display: block; }
+        #click-no2:checked ~ .card #stage2-sub { display: block; }
+        #click-no2:checked ~ .card #no-running { display: inline-block; }
+
+        /* --- THE RUNNING BUTTON TRICK --- */
+        /* When Stage 2 is active, hovering over the running 'No' button forces it to shift coordinates instantly */
+        #no-running:hover {
+            position: fixed;
+            left: 15%;
+            top: 20%;
+        }
+        /* If they try to chase it to its new position, moving near it shifts it again */
+        #no-running:active {
+            left: 75%;
+            top: 80%;
+        }
+
+        /* --- VICTORY STAGE: When 'Yes' is clicked --- */
+        #click-yes:checked ~ .card .gif { display: none !important; }
+        #click-yes:checked ~ .card .heading { display: none !important; }
+        #click-yes:checked ~ .card .subtext { display: none !important; }
+        #click-yes:checked ~ .card .btn-group { display: none !important; }
+
+        #click-yes:checked ~ .card #victory-gif { display: inline-block !important; }
+        #click-yes:checked ~ .card #victory-head { display: block !important; }
+        #click-yes:checked ~ .card #victory-sub { display: block !important; }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="click-no1" class="state-trigger">
+    <input type="checkbox" id="click-no2" class="state-trigger">
+    <input type="checkbox" id="click-yes" class="state-trigger">
+
+    <div class="card">
+        <img id="stage0-gif" class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N2cDR1bHkyZ3F4bWp0N2g1Mms4N2Z5bnY4Ym9zOHZicW9mOHZpYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3R9/c7ju7gS7m47P2OAdw3/giphy.gif" alt="Cat 1">
+        <img id="stage1-gif" class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3M2am5idmI4czc1eXhmdmxlcm94MWk0ZWV3ZXR5N28wbHZ5Mm8xNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3R9/RMH1G6A8R89vO0I7gS/giphy.gif" alt="Cat 2">
+        <img id="stage2-gif" class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZnaGt2Zno1ZXlqMXAwcjVleGs1MmY1dmttNW5jdWw4bnd0bmN6dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3R9/7SF5scGB2AFrbJJtxI/giphy.gif" alt="Cat 3">
+        <img id="victory-gif" class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTZ3dDhrNHNtc295NHI3dmZ2ZWx5Mmtob3ZibmtpdDZnbWJndTdtNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3R9/KztT2c4u8mYYUiBtOh/giphy.gif" alt="Hearts">
+
+        <h1 id="stage0-head" class="heading">Do you love me? 🥰</h1>
+        <h1 id="stage1-head" class="heading">Please think again! 🥺</h1>
+        <h1 id="stage2-head" class="heading">Ek aur baar soch lo! 😭</h1>
+        <h1 id="victory-head" class="heading">I knew it! Love you a lot aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa lllllllllllllloooooooooooooooooootttttttttttttt😘❤️</h1>
+
+        <p id="stage0-sub" class="subtext">Amit is all yours</p>
+        <p id="stage1-sub" class="subtext">itni jaldi decision mtt na lo🫣</p>
+        <p id="stage2-sub" class="subtext">Kyu aisa kar rahi ho Plzz.. Man jao 🥺</p>
+        <p id="victory-sub" class="subtext">I LOVE YOU SO MUCH!!</p>
+
+        <div class="btn-group">
+            <label for="click-yes" class="btn yes-label">Yes</label>
+            
+            <label for="click-no1" id="no1" class="btn no-label">No</label>
+            <label for="click-no2" id="no2" class="btn no-label">No</label>
+            <label for="click-no1" id="no-running" class="btn no-label">No</label>
+        </div>
+    </div>
+
+</body>
+</html>
